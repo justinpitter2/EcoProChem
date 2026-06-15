@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact — Eco Pro Chem</title>
+  <meta name="description" content="Reach Eco Pro Chem sales, customer service, and feedback teams. Call +1 (888) 889-1232 or email any department." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">Eco Pro Chem</a>
+    <div class="nav__links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="store.html">Store</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="active">Contact</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <a href="cart.html" class="nav__cart" id="cartBtn">
+        🛒 Cart
+        <span class="nav__cart-count" id="cartCount">0</span>
+      </a>
+      <button class="nav__hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <div class="page-eyebrow">Contact</div>
+    <h1 class="page-title">Talk to a chemistry specialist</h1>
+    <p class="page-subtitle">Phone, email, or message form — whichever is easiest. Sales and customer service typically respond within one business hour.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- Left: contact info -->
+      <div>
+        <a href="tel:+18888891232" class="contact-phone">+1 (888) 889-1232</a>
+        <p class="contact-hours">Mon–Fri, 7am–7pm ET</p>
+
+        <div style="margin-bottom:32px;">
+          <div class="section-eyebrow" style="margin-bottom:16px;">Departments</div>
+          <div class="dept-list">
+            <div>
+              <div class="dept-item__label">General</div>
+              <a href="mailto:info@ecoprochem.com" class="dept-item__email">info@ecoprochem.com</a>
+              <div style="font-size:0.8rem;color:var(--gray-500);margin-top:2px;">General inquiries</div>
+            </div>
+            <div>
+              <div class="dept-item__label">Sales</div>
+              <a href="mailto:sales@ecoprochem.com" class="dept-item__email">sales@ecoprochem.com</a>
+              <div style="font-size:0.8rem;color:var(--gray-500);margin-top:2px;">Sales &amp; calls</div>
+            </div>
+            <div>
+              <div class="dept-item__label">Customer Service</div>
+              <a href="mailto:customerservice@ecoprochem.com" class="dept-item__email">customerservice@ecoprochem.com</a>
+              <div style="font-size:0.8rem;color:var(--gray-500);margin-top:2px;">Customer service</div>
+            </div>
+            <div>
+              <div class="dept-item__label">Feedback</div>
+              <a href="mailto:feedback@ecoprochem.com" class="dept-item__email">feedback@ecoprochem.com</a>
+              <div style="font-size:0.8rem;color:var(--gray-500);margin-top:2px;">Feedback</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:var(--green-50);border:1px solid var(--green-100);border-radius:12px;padding:20px;">
+          <div style="font-size:0.85rem;font-weight:600;color:var(--green-800);margin-bottom:4px;">🚚 Nationwide delivery</div>
+          <p style="font-size:0.8rem;color:var(--gray-500);">Nationwide US delivery from regional distribution centers.</p>
+        </div>
+      </div>
+
+      <!-- Right: contact form -->
+      <div class="contact-form">
+        <h2 style="font-size:1.15rem;font-weight:700;margin-bottom:24px;color:var(--gray-900);">Send a message</h2>
+        <form id="contactForm" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label for="fullName">Full name</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Jane Smith" required />
+          </div>
+          <div class="form-group">
+            <label for="workEmail">Work email</label>
+            <input type="email" id="workEmail" name="workEmail" placeholder="jane@yourorg.gov" required />
+          </div>
+          <div class="form-group">
+            <label for="organization">Organization <span style="color:var(--gray-400);font-weight:400;">(optional)</span></label>
+            <input type="text" id="organization" name="organization" placeholder="City of Springfield" />
+          </div>
+          <div class="form-group">
+            <label for="message">How can we help?</label>
+            <textarea id="message" name="message" placeholder="Tell us about your facility, product needs, or questions..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Send message</button>
+        </form>
+        <div id="formSuccess" style="display:none;text-align:center;padding:32px 0;">
+          <div style="font-size:2rem;margin-bottom:12px;">✅</div>
+          <div style="font-size:1.1rem;font-weight:700;color:var(--green-800);margin-bottom:8px;">Message sent!</div>
+          <p style="color:var(--gray-500);font-size:0.9rem;">We'll get back to you within one business hour.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand-name">Eco Pro Chem</div>
+        <p class="footer__brand-desc">Eco-certified industrial cleaning chemicals for municipalities and facility teams. Nationwide US delivery.</p>
+      </div>
+      <div>
+        <div class="footer__col-title">Explore</div>
+        <div class="footer__links">
+          <a href="products.html">Products</a>
+          <a href="store.html">Online Store</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Contact</div>
+        <div class="footer__links">
+          <a href="tel:+18888891232">+1 (888) 889-1232</a>
+          <a href="mailto:info@ecoprochem.com">info@ecoprochem.com</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Departments</div>
+        <div class="footer__links">
+          <a href="mailto:sales@ecoprochem.com">sales@ecoprochem.com</a>
+          <a href="mailto:customerservice@ecoprochem.com">customerservice@ecoprochem.com</a>
+          <a href="mailto:feedback@ecoprochem.com">feedback@ecoprochem.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Eco Pro Chem. Made for cleaner facilities and a cleaner planet.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="cart.js"></script>
+<script>
+  document.getElementById('hamburger').addEventListener('click', function() {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  }
+</script>
+</body>
+</html>

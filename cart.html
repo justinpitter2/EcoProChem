@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cart — Eco Pro Chem</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">Eco Pro Chem</a>
+    <div class="nav__links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="store.html">Store</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <a href="cart.html" class="nav__cart active" id="cartBtn">
+        🛒 Cart
+        <span class="nav__cart-count" id="cartCount">0</span>
+      </a>
+      <button class="nav__hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <h1 class="page-title">Your cart</h1>
+  </div>
+</div>
+
+<div class="container">
+  <div id="cartContent"></div>
+</div>
+
+<footer class="footer" style="margin-top:80px;">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand-name">Eco Pro Chem</div>
+        <p class="footer__brand-desc">Eco-certified industrial cleaning chemicals for municipalities and facility teams. Nationwide US delivery.</p>
+      </div>
+      <div>
+        <div class="footer__col-title">Explore</div>
+        <div class="footer__links">
+          <a href="products.html">Products</a>
+          <a href="store.html">Online Store</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Contact</div>
+        <div class="footer__links">
+          <a href="tel:+18888891232">+1 (888) 889-1232</a>
+          <a href="mailto:info@ecoprochem.com">info@ecoprochem.com</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Departments</div>
+        <div class="footer__links">
+          <a href="mailto:sales@ecoprochem.com">sales@ecoprochem.com</a>
+          <a href="mailto:customerservice@ecoprochem.com">customerservice@ecoprochem.com</a>
+          <a href="mailto:feedback@ecoprochem.com">feedback@ecoprochem.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Eco Pro Chem. Made for cleaner facilities and a cleaner planet.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="cart.js"></script>
+<script>
+  document.getElementById('hamburger').addEventListener('click', function() {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+
+  function renderCart() {
+    var cart = window.EPC.getCart();
+    var el = document.getElementById('cartContent');
+
+    if (cart.length === 0) {
+      el.innerHTML = '<div class="cart-empty"><div class="cart-empty__icon">🛒</div><p class="cart-empty__text">Your cart is empty.</p><a href="store.html" class="btn btn-primary">Browse the store</a></div>';
+      return;
+    }
+
+    var subtotal = window.EPC.getCartTotal();
+    var shipping = subtotal >= 500 ? 0 : 15;
+    var total = subtotal + shipping;
+
+    // Determine reward tier
+    var rewardTier = '';
+    var nextTier = '';
+    if (subtotal >= 5000) { rewardTier = 'Municipal Partner (6% cashback, 12% off)'; }
+    else if (subtotal >= 3500) { rewardTier = 'Director (5% cashback, 10% off)'; nextTier = '$' + (5000 - subtotal).toLocaleString() + ' more to reach Municipal Partner'; }
+    else if (subtotal >= 2000) { rewardTier = 'Supervisor (4% cashback, 7% off)'; nextTier = '$' + (3500 - subtotal).toLocaleString() + ' more to reach Director'; }
+    else if (subtotal >= 1500) { rewardTier = 'Foreman (3% cashback, 5% off)'; nextTier = '$' + (2000 - subtotal).toLocaleString() + ' more to reach Supervisor'; }
+    else if (subtotal >= 1000) { rewardTier = 'Operator (2% cashback, 3% off)'; nextTier = '$' + (1500 - subtotal).toLocaleString() + ' more to reach Foreman'; }
+    else { nextTier = '$' + (1000 - subtotal).toLocaleString() + ' more to unlock Operator rewards'; }
+
+    var itemsHtml = cart.map(function(item) {
+      return '<div class="cart-item">' +
+        '<div class="cart-item__info">' +
+          '<div class="cart-item__name">' + item.name + '</div>' +
+          '<div class="cart-item__meta">' + item.size + '</div>' +
+        '</div>' +
+        '<div class="cart-item__qty">' +
+          '<button onclick="changeQty(\'' + item.key + '\', -1)">−</button>' +
+          '<input type="number" value="' + item.qty + '" min="1" onchange="setQty(\'' + item.key + '\', this.value)" />' +
+          '<button onclick="changeQty(\'' + item.key + '\', 1)">+</button>' +
+        '</div>' +
+        '<div class="cart-item__price">$' + (item.price * item.qty).toLocaleString() + '</div>' +
+        '<button class="cart-item__remove" onclick="removeItem(\'' + item.key + '\')" title="Remove">✕</button>' +
+      '</div>';
+    }).join('');
+
+    el.innerHTML = '<div class="cart-layout">' +
+      '<div>' +
+        '<h2 style="font-size:1rem;font-weight:700;color:var(--gray-900);margin-bottom:4px;">Items (' + window.EPC.getCartCount() + ')</h2>' +
+        '<p style="font-size:0.82rem;color:var(--gray-500);margin-bottom:0;">&nbsp;</p>' +
+        itemsHtml +
+        '<div style="margin-top:24px;">' +
+          '<a href="store.html" class="btn btn-outline btn-sm">← Continue shopping</a>' +
+        '</div>' +
+      '</div>' +
+      '<div class="cart-summary">' +
+        '<div class="cart-summary__title">Order summary</div>' +
+        (rewardTier ? '<div style="background:var(--green-100);border:1px solid var(--green-200,#bbf7d0);border-radius:8px;padding:10px 12px;margin-bottom:16px;font-size:0.8rem;color:var(--green-800);font-weight:600;">🏆 ' + rewardTier + '</div>' : '') +
+        (nextTier ? '<div style="background:var(--gray-50);border:1px solid var(--gray-200,#e5e7eb);border-radius:8px;padding:10px 12px;margin-bottom:16px;font-size:0.8rem;color:var(--gray-600);">💡 ' + nextTier + '</div>' : '') +
+        '<div class="cart-summary__row"><span>Subtotal</span><span>$' + subtotal.toLocaleString() + '</span></div>' +
+        '<div class="cart-summary__row"><span>Shipping</span><span>' + (shipping === 0 ? '<span style="color:var(--green-700);font-weight:600;">Free</span>' : '$' + shipping) + '</span></div>' +
+        '<div class="cart-summary__row total"><span>Total</span><span>$' + total.toLocaleString() + '</span></div>' +
+        '<a href="contact.html" class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:10px;">Request a quote</a>' +
+        '<p style="font-size:0.75rem;color:var(--gray-400);text-align:center;">Reward tiers apply at $1,000+. Net-30 available for municipal accounts.</p>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function changeQty(key, delta) {
+    var cart = window.EPC.getCart();
+    var item = cart.find(function(i){ return i.key === key; });
+    if (item) {
+      window.EPC.updateQty(key, item.qty + delta);
+      renderCart();
+    }
+  }
+
+  function setQty(key, val) {
+    window.EPC.updateQty(key, parseInt(val, 10) || 1);
+    renderCart();
+  }
+
+  function removeItem(key) {
+    window.EPC.removeItem(key);
+    renderCart();
+    window.EPC.updateNavCount();
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    renderCart();
+  });
+</script>
+</body>
+</html>

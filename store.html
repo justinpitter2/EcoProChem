@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Online Store — Eco Pro Chem</title>
+  <meta name="description" content="Order eco-certified industrial cleaning chemicals online. Bulk pricing, tiered rewards, nationwide US shipping." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">Eco Pro Chem</a>
+    <div class="nav__links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="store.html" class="active">Store</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <a href="cart.html" class="nav__cart" id="cartBtn">
+        🛒 Cart
+        <span class="nav__cart-count" id="cartCount">0</span>
+      </a>
+      <button class="nav__hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <h1 class="page-title">Online Store</h1>
+    <p class="page-subtitle">Volume pricing baked in. Reward tiers automatically apply at checkout starting at $1,000.</p>
+  </div>
+</div>
+
+<section class="section" style="padding-top:40px;">
+  <div class="container">
+
+    <!-- Category Filters -->
+    <div class="store-filters" id="storeFilters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="Disinfectant">Disinfectant</button>
+      <button class="filter-btn" data-filter="Grounds Maintenance - Selective Herbicide">Grounds — Selective</button>
+      <button class="filter-btn" data-filter="Hand Care - Wet Wipes">Hand Care — Wipes</button>
+      <button class="filter-btn" data-filter="Wet Wipes">Wet Wipes</button>
+      <button class="filter-btn" data-filter="Grounds Maintenance - Soil Sterilant">Soil Sterilant</button>
+      <button class="filter-btn" data-filter="Sanitizers">Sanitizers</button>
+      <button class="filter-btn" data-filter="Insecticides">Insecticides</button>
+      <button class="filter-btn" data-filter="Coil Cleaner">Coil Cleaner</button>
+      <button class="filter-btn" data-filter="Floor Care">Floor Care</button>
+      <button class="filter-btn" data-filter="Non-Selective Herbicides">Non-Selective Herbicides</button>
+      <button class="filter-btn" data-filter="Selective Herbicides">Selective Herbicides</button>
+      <button class="filter-btn" data-filter="Hand Care - Soap">Hand Care — Soap</button>
+      <button class="filter-btn" data-filter="Hand Care - Foam">Hand Care — Foam</button>
+      <button class="filter-btn" data-filter="Pool Care">Pool Care</button>
+      <button class="filter-btn" data-filter="Water Treatment">Water Treatment</button>
+    </div>
+
+    <!-- Store Grid -->
+    <div class="store-grid" id="storeGrid">
+
+      <!-- DISINFECTANTS -->
+      <div class="store-card" data-product="hosp-disinfectant" data-name="Hospital Surface Disinfectant" data-category="Disinfectant">
+        <div class="store-card__category">Disinfectant</div>
+        <div class="store-card__name">Hospital Surface Disinfectant</div>
+        <p class="store-card__desc">Kills bacteria and viruses, controls mold and mildew; quat formula</p>
+        <div class="store-card__controls">
+          <select class="store-card__select">
+            <option value="20 oz Can" data-price="14">20 oz Can — $14</option>
+            <option value="Case of 12 (20 oz)" data-price="148">Case of 12 (20 oz) — $148</option>
+          </select>
+        </div>
+        <div class="store-card__controls" style="margin-top:10px;">
+          <span class="store-card__price" data-price="14">$14</span>
+          <div class="store-card__qty">
+            <button data-dec>−</button>
+            <input type="number" value="1" min="1" />
+            <button data-inc>+</button>
+          </div>
+          <button class="btn-add-cart" data-add-cart>Add to cart</button>
+        </div>
+      </div>
+
+      <div class="store-card" data-product="foaming-lemon" data-name="Foaming Lemon Scented Cleaner/Disinfectant" data-category="Disinfectant">
+        <div class="store-card__category">Disinfectant</div>
+        <div class="store-card__name">Foaming Lemon Scented Cleaner/Disinfectant</div>
+        <p class="store-card__desc">Cleaner, deodorizer, fungicide, mildewstat, disinfectant, virucide; dual-quat</p>
+        <div class="store-card__controls">
+          <select class="store-card__select">
+            <option value="20 oz Can" data-price="14">20 oz Can — $14</option>
+            <option value="Case of 12 (20 oz)" data-price="148">Case of 12 (20 oz) — $148</option>
+          </select>
+        </div>
+        <div class="store-card__controls" style="margin-top:10px;">
+          <span class="store-card__price" data-price="14">$14</span>
+          <div class="store-card__qty">
+            <button data-dec>−</button>
+            <input type="number" value="1" min="1" />
+            <button data-inc>+</button>
+          </div>
+          <button class="btn-add-cart" data-add-cart>Add to cart</button>
+        </div>
+      </div>
+
+      <div class="store-card" data-product="buzzsaw" data-name="Buzzsaw Wasp &amp; Hornet Killer" data-category="Disinfectant">
+        <div class="store-card__category">Disinfectant</div>
+        <div class="store-card__name">Buzzsaw Wasp &amp; Hornet Killer</div>
+        <p class="store-card__desc">0.2% Tetramethrin, 0.125% Phenothrin, powerful blast, 41,000 volt dielectric</p>
+        <div class="store-card__controls">
+          <select class="store-card__select">
+            <option value="20 oz Can" data-price="14">20 oz Can — $14</option>
+            <option value="Case of 12 (20 oz)" data-price="148">Case of 12 (20 oz) — $148</option>
+          </select>
+        </div>
+        <div class="store-card__controls" style="margin-top:10px;">
+          <span class="store-card__price" data-price="14">$14</span>
+          <div class="store-card__qty">
+            <button data-dec>−</button>
+            <input type="number" value="1" min="1" />
+            <button data-inc>+</button>
+          </div>
+          <button class="btn-add-cart" data-add-cart>Add to cart</button>
+        </div>
+      </div>
+
+      <div class="store-card" data-product="fik" data-name="Fik Flying Insect Killer" data-category="Disinfectant">
+        <div class="store-card__category">Disinfectant</div>
+        <div class="store-card__name">Fik Flying Insect Killer</div>
+        <p class="store-card__desc">0.2% Tetramethrin, 0.2% Sumithrin, contact killer</p>
+        <div class="store-card__controls">
+          <select class="store-card__select">
+            <option value="20 oz Can" data-price="14">20 oz Can — $14</option>
+            <option value="Case of 12 (20 oz)" data-price="148">Case of 12 (20 oz) — $148</option>
+          </select>
+        </div>
+        <div class="store-card__controls" style="margin-top:10px;">
+          <span class="store-card__price" data-price="14">$14</span>
+          <div class="store-card__qty">
+            <button data-dec>−</button>
+            <input type="number" value="1" min="1" />
+            <button data-inc>+</button>
+          </div>
+          <button class="btn-add-cart" data-add-cart>Add to cart</button>
+        </div>
+      </div>
+
+      <div class="store-card" data-product="cik" data-name="Cik — Crawling Insect Killer" data-category="Disinfectant">
+        <div class="store-card__category">Disinfectant</div>
+        <div class="store-card__name">Cik — Crawling Insect Killer</div>
+        <p class="store-card__desc">0.1% Tetramethrin, 0.25% Permethrin, 0.5% Piperonyl Butoxide, 3-month residual, vanilla scented</p>
+        <div class="store-card__controls">
+          <select class="store-card__select">
+            <option value="20 oz Can" data-price="14">20 oz Can — $14</option>
+            <option value="Case of 12 (20 oz)" data-price="148">Case of 12 (20 oz) — $148</option>
+          </select>
+        </div>
+        <div class="store-card__controls" style="margin-top:10px;">
+          <span class="store-card__price" data-price="14">$14</span>
+          <div class="store-card__qty">
+            <button data-dec>−</button>
+            <input type="number" value="1" min="1" />
+            <button data-inc>+</button>
+          </div>
+          <button class="btn-add-cart" data-add-cart>Add to cart</button>
+        </div>
+      </div>
+
+      <div class="store-card" data-product="barren-aerosol" data-name="Barren Aerosol" data-category="Disinfectant">
+        <div class="store-card__category">Disinfectant</div>
+        <div class="store-card__name">Barren Aerosol</div>
+        <p class="store-card__desc">1.09% 2,4-D, 0.98% Bromacil, ready-to-use, soil sterilant, VOC compliant</p>
+        <div class="store-card__controls">
+          <select class="store-card__select">
+            <option value="20 oz Can" data-price="14">20 oz Can — $14</option>
+            <option value="Case of 12 (20 oz)" data-price="148">Case of 12 (20 oz) — $148</option>
+          </select>
+        </div>
+        <div class="store-card__controls" style="margin-top:10px;">
+          <span class="store-card__price" data-price="14">$14</span>
+          <div class="store-card__qty">
+            <button data-dec>−</button>
+            <input type="number" value="1" min="1" />
+            <button data-inc>+</button>
+          </div>
+          <button class="btn-add-cart" data-add-cart>Add to cart</button>
+        </div>
+      </div>
+
+      <!-- HAND CARE — WIPES -->
+      <div class="store-card" data-product="af-wipes-70-78" data-name="Alcohol-Free Hand Sanitizing Wipes (70-Count, 7×8)" data-category="Hand Care - Wet Wipes">
+        <div class="store-card__category">Hand Care — Wet Wipes</div>
+        <div class="store-card__name">Alcohol-Free Hand Sanitizing Wipes (70-Count, 7×8, 6 Canisters Per Case)</div>
+        <p class="store-card__desc">Cleans, sanitizes, moisturizes, non-flammable</p>
+        <div class="store-card__controls">
+          <select class="store-card__select">
+            <option value="Case (1-24)" data-price="89">Case (1–24) — $89</option>
+            <option value="Case (25-74)" data-price="82">Case (25–74) — $82</option>
+            <option value="Case (75-99)" data-price="76">Case (75–99) — $76</option>
+            <option value="Case (100+)" data-price="70">Case (100+) — $70</option>
+          </select>
+        </div>
+        <div class="store-card__controls" style="margin-top:10px;">
+          <span class="store-card__price" data-price="89">$89</span>
+          <div class="store-card__qty">
+            <button data-dec>−</button>
+            <input type="number" value="1" min="1" />
+            <button data-inc>+</button>
+          </div>
+          <button class="btn-add-cart" data-add-cart>Add to cart</button>
+        </div>
+      </div>
+
+      <div class="store-card" data-product="hand-wipes-70-68" data-name="Hand Sanitizing Wipes (70-Count, 6×8, 6 Canisters Per Case)" data-category="Hand Care - Wet Wipes">
+        <div class="store-card__category">Hand Care — Wet Wipes</div>
+        <div class="store-card__name">Hand Sanitizing Wipes (70-Count, 6×8, 6 Canisters Per Case)</div>
+        <p class="store-card__desc">Alcohol-based formula cleans, sanitizes, moisturizes</p>
+        <div class="store-card__controls">
+          <select class="store-card__select">
+            <option value="Case (1-24)" data-price="89">Case (1–24) — $89</option>
+            <option value="Case (25-74)" data-price="82">Case (25–74) — $82</option>
+            <option value="Case (75-99)" data-price="76">Case (75–99) — $76</option>
+            <option value="Case (100+)" data-price="70">Case (100+) — $70</option>
+          </select>
+        </div>
+        <div class="store-card__controls" style="margin-top:10px;">
+          <span class="store-card__price" data-price="89">$89</span>
+          <div class="store-card__qty">
+            <button data-dec>−</button>
+            <input type="number" value="1" min="1" />
+            <button data-inc>+</button>
+          </div>
+          <button class="btn-add-cart" data-add-cart>Add to cart</button>
+        </div>
+      </div>
+
+      <!-- WET WIPES -->
+      <div class="store-card" data-product="spec4-wipes-180" data-name="Spec4 Disinfectant Wipes 180-Count" data-category="Wet Wipes">
+        <div class="store-card__category">Wet Wipes</div>
+        <div class="store-card__name">Spec4 Disinfectant Wipes 180-Count, 6×7, 6 Canisters Per Case</div>
+        <p class="store-card__desc">Disinfects in 4 minutes, sanitizes in 15 seconds, quat formula</p>
+        <div class="store-card__controls">
+          <select class="store-card__select">
+            <option value="Case (1-24)" data-price="89">Case (1–24) — $89</option>
+            <option value="Case (25-74)" data-price="82">Case (25–74) — $82</option>
+            <option value="Case (75-99)" data-price="76">Case (75–99) — $76</option>
+            <option value="Case (100+)" data-price="70">Case (100+) — $70</option>
+          </select>
+        </div>
+        <div class="store-card__controls" style="margin-top:10px;">
+          <span class="store-card__price" data-price="89">$89</span>
+          <div class="store-card__qty">
+            <button data-dec>−</button>
+            <input type="number" value="1" min="1" />
+            <button data-inc>+</button>
+          </div>
+          <button class="btn-add-cart" data-add-cart>Add to cart</button>
+        </div>
+      </div>
+
+      <div class="store-card" data-product="spec2-wipes-180" data-name="Spec2 Disinfectant Wipes 180-Count" data-category="Wet Wipes">
+        <div class="store-card__category">Wet Wipes</div>
+        <div class="store-card__name">Spec2 Disinfectant Wipes 180-Count, 6×7, 6 Canisters Per Case</div>
+        <p class="store-card__desc">Disinfects in 2 minutes, quat formula</p>
+        <div class="store-card__controls">
+          <select class="store-card__select">
+            <option value="Case (1-24)" data-price="89">Case (1–24) — $89</option>
+            <option value="Case (25-74)" data-price="82">Case (25–74) — $82</option>
+            <option value="Case (75-99)" data-price="76">Case (75–99) — $76</option>
+            <option value="Case (100+)" data-price="70">Case (100+) — $70</option>
+          </select>
+        </div>
+        <div class="store-card__controls" style="margin-top:10px;">
+          <span class="store-card__price" data-price="89">$89</span>
+          <div class="store-card__qty">
+            <button data-dec>−</button>
+            <input type="number" value="1" min="1" />
+            <button data-inc>+</button>
+          </div>
+          <button class="btn-add-cart" data-add-cart>Add to cart</button>
+        </div>
+      </div>
+
+      <div class="store-card" data-product="surface-san-100" data-name="Surface Sanitizing Wipes 100-Count" data-category="Wet Wipes">
+        <div class="store-card__category">Wet Wipes</div>
+        <div class="store-card__name">Surface Sanitizing Wipes 100-Count, 6×10, 6 Canisters Per Case</div>
+        <p class="store-card__desc">Case formulation. EPA/FDA registered for professional use.</p>
+        <div class="store-card__controls">
+          <select class="store-card__select">
+            <option value="Case (1-24)" data-price="89">Case (1–24) — $89</option>
+            <option value="Case (25-74)" data-price="82">Case (25–74) — $82</option>
+            <option value="Case (75-99)" data-price="76">Case (75–99) — $76</option>
+            <option value="Case (100+)" data-price="70">Case (100+) — $70</option>
+          </select>
+        </div>
+        <div class="store-card__controls" style="margin-top:10px;">
+          <span class="store-card__price" data-price="89">$89</span>
+          <div class="store-card__qty">
+            <button data-dec>−</button>
+            <input type="number" value="1" min="1" />
+            <button data-inc>+</button>
+          </div>
+          <button class="btn-add-cart" data-add-cart>Add to cart</button>
+        </div>
+      </div>
+
+      <!-- SOIL STERILANT -->
+      <div class="store-card" data-product="weed-easy" data-name="Weed Easy" data-category="Grounds Maintenance - Soil Sterilant">
+        <div class="store-card__category">Grounds — Soil Sterilant</div>
+        <div class="store-card__name">Weed Easy</div>
+        <p class="store-card__desc">4% Bromacil granules, soil sterilant, VOC compliant</p>
+        <div class="store-card__controls">
+          <select class="store-card__select">
+            <option value="1 Unit" data-price="35">1 Unit — $35</option>
+          </select>
+        </div>
+        <div class="store-card__controls" style="margin-top:10px;">
+          <span class="store-card__price" data-price="35">$35</span>
+          <div class="store-card__qty">
+            <button data-dec>−</button>
+            <input type="number" value="1" min="1" />
+            <button data-inc>+</button>
+          </div>
+          <button class="btn-add-cart" data-add-cart>Add to cart</button>
+        </div>
+      </div>
+
+      <!-- SANITIZERS -->
+      <div class="store-card" data-product="sc-san-rinse" data-name="Sc Sanitizing Rinse" data-category="Sanitizers">
+        <div class="store-card__category">Sanitizers &amp; Water Conditioners</div>
+        <div class="store-card__name">Sc Sanitizing Rinse</div>
+        <p class="store-card__desc">Powdered chlorine sanitizer for rinse tank</p>
+        <div class="store-card__controls">
+          <select class="store-card__select">
+            <option value="2.5 lb" data-price="18">2.5 lb — $18</option>
+          </select>
+        </div>
+        <div class="store-card__controls" style="margin-top:10px;">
+          <span class="store-card__price" data-price="18">$18</span>
+          <div class="store-card__qty">
+            <button data-dec>−</button>
+            <input type="number" value="1" min="1" />
+            <button data-inc>+</button>
+          </div>
+          <button class="btn-add-cart" data-add-cart>Add to cart</button>
+        </div>
+      </div>
+
+      <div class="store-card" data-product="richco-bock" data-name="Richco Bock Sanitizing Rinse" data-category="Sanitizers">
+        <div class="store-card__category">Sanitizers &amp; Water Conditioners</div>
+        <div class="store-card__name">Richco Bock Sanitizing Rinse</div>
+        <p class="store-card__desc">Iodine-based sanitizer for rinse tank</p>
+        <div class="store-card__controls">
+          <select class="store-card__select">
+            <option value="4 Gallons" data-price="90">4 Gallons — $90</option>
+            <option value="5 Gallons" data-price="110">5 Gallons — $110</option>
+            <option value="6 Gallons" data-price="130">6 Gallons — $130</option>
+          </select>
+        </div>
+        <div class="store-card__controls" style="margin-top:10px;">
+          <span class="store-card__price" data-price="90">$90</span>
+          <div class="store-card__qty">
+            <button data-dec>−</button>
+            <input type="number" value="1" min="1" />
+            <button data-inc>+</button>
+          </div>
+          <button class="btn-add-cart" data-add-cart>Add to cart</button>
+        </div>
+      </div>
+
+      <!-- INSECTICIDES -->
+      <div class="store-card" data-product="demise" data-name="Demise Fire Ant &amp; Insect Dehydrator" data-category="Insecticides">
+        <div class="store-card__category">Insecticides</div>
+        <div class="store-card__name">Demise Fire Ant &amp; Insect Dehydrator</div>
+        <p class="store-card__desc">1.0% Pyrethrin, 10% Piperonyl Butoxide, 60% Silicon Dioxide, contact killer with 6 month residual</p>
+        <div class="store-card__controls">
+          <select class="store-card__select">
+            <option value="3.5 oz" data-price="18">3.5 oz — $18</option>
+            <option value="6 oz" data-price="30">6 oz — $30</option>
+            <option value="8 lb" data-price="42">8 lb — $42</option>
+          </select>
+        </div>
+        <div class="store-card__controls" style="margin-top:10px;">
+          <span class="store-card__price" data-price="18">$18</span>
+          <div class="store-card__qty">
+            <button data-dec>−</button>
+            <input type="number" value="1" min="1" />
+            <button data-inc>+</button>
+          </div>
+          <button class="btn-add-cart" data-add-cart>Add to cart</button>
+        </div>
+      </div>
+
+      <div class="store-card" data-product="extinct-conc" data-name="Extinct Concentrate" data-category="Insecticides">
+        <div class="store-card__category">Insecticides</div>
+        <div class="store-card__name">Extinct Concentrate</div>
+        <p class="store-card__desc">2.5% Permethrin, concentrate, insect killer with 4 week residual</p>
+        <div class="store-card__controls">
+          <select class="store-card__select">
+            <option value="4 Gallons" data-price="90">4 Gallons — $90</option>
+            <option value="5 Gallons" data-price="110">5 Gallons — $110</option>
+            <option value="6 Gallons" data-price="130">6 Gallons — $130</option>
+            <option value="30 Gallons" data-price="660">30 Gallons — $660</option>
+            <option value="55 Gallons" data-price="1210">55 Gallons — $1,210</option>
+          </select>
+        </div>
+        <div class="store-card__controls" style="margin-top:10px;">
+          <span class="store-card__price" data-price="90">$90</span>
+          <div class="store-card__qty">
+            <button data-dec>−</button>
+            <input type="number" value="1" min="1" />
+            <button data-inc>+</button>
+          </div>
+          <button class="btn-add-cart" data-add-cart>Add to cart</button>
+        </div>
+      </div>
+
+      <div class="store-card" data-product="quick-strike" data-name="Quick Strike Insecticide" data-category="Insecticides">
+        <div class="store-card__category">Insecticides</div>
+        <div class="store-card__name">Quick Strike Insecticide</div>
+        <p class="store-card__desc">0.1% Pyrethrin, 1.0% Piperonyl Butoxide, non-residual, flying and crawling insects</p>
+        <div class="store-card__controls">
+          <select class="store-card__select">
+            <option value="4 Gallons" data-price="90">4 Gallons — $90</option>
+            <option value="5 Gallons" data-price="110">5 Gallons — $110</option>
+            <option value="30 Gallons" data-price="660">30 Gallons — $660</option>
+            <option value="55 Gallons" data-price="1210">55 Gallons — $1,210</option>
+          </select>
+        </div>
+        <div class="store-card__controls" style="margin-top:10px;">
+          <span class="store-card__price" data-price="90">$90</span>
+          <div class="store-card__qty">
+            <button data-dec>−</button>
+            <input type="number" value="1" min="1" />
+            <button data-inc>+</button>
+          </div>
+          <button class="btn-add-cart" data-add-cart>Add to cart</button>
+        </div>
+      </div>
+
+      <div class="store-card" data-product="dbug" data-name="Dbug" data-category="Insecticides">
+        <div class="store-card__category">Insecticides</div>
+        <div class="store-card__name">Dbug</div>
+        <p class="store-card__desc">5.8% d-Limonene, ready-to-use, with residual</p>
+        <div class="store-card__controls">
+          <select class="store-card__select">
+            <option value="4 Gallons" data-price="90">4 Gallons — $90</option>
+            <option value="5 Gallons" data-price="110">5 Gallons — $110</option>
+            <option value="55 Gallons" data-price="1210">55 Gallons — $1,210</option>
+          </select>
+        </div>
+        <div class="store-card__controls" style="margin-top:10px;">
+          <span class="store-card__price" data-price="90">$90</span>
+          <div class="store-card__qty">
+            <button data-dec>−</button>
+            <input type="number" value="1" min="1" />
+            <button data-inc>+</button>
+          </div>
+          <button class="btn-add-cart" data-add-cart>Add to cart</button>
+        </div>
+      </div>
+
+      <div class="store-card" data-product="extinct-rtu" data-name="Extinct Insecticide" data-category="Insecticides">
+        <div class="store-card__category">Insecticides</div>
+        <div class="store-card__name">Extinct Insecticide</div>
+        <p class="store-card__desc">0.5% Permethrin, ready-to-use, insect killer with 4 week residual</p>
+        <div class="store-card__controls">
+          <select class="store-card__select">
+            <option value="4 Gallons" data-price="90">4 Gallons — $90</option>
+            <option value="5 Gallons" data-price="110">5 Gallons — $110</option>
+            <option value="55 Gallons" data-price="1210">55 Gallons — $1,210</option>
+          </select>
+        </div>
+        <div class="store-card__controls" style="margin-top:10px;">
+          <span class="store-card__price" data-price="90">$90</span>
+          <div class="store-card__qty">
+            <button data-dec>−</button>
+            <input type="number" value="1" min="1" />
+            <button data-inc>+</button>
+          </div>
+          <button class="btn-add-cart" data-add-cart>Add to cart</button>
+        </div>
+      </div>
+
+      <!-- COIL CLEANER -->
+      <div class="store-card" data-product="vanquish" data-name="Vanquish" data-category="Coil Cleaner">
+        <div class="store-card__category">Coil Cleaner</div>
+        <div class="store-card__name">Vanquish</div>
+        <p class="store-card__desc">Disinfectant cleaner, sanitizer, virucide, 1:64 concentrate, multi-quat</p>
+        <div class="store-card__controls">
+          <select class="store-card__select">
+            <option value="4 Gallons" data-price="90">4 Gallons — $90</option>
+            <option value="5 Gallons" data-price="110">5 Gallons — $110</option>
+            <option value="55 Gallons" data-price="1210">55 Gallons — $1,210</option>
+          </select>
+        </div>
+        <div class="store-card__controls" style="margin-top:10px;">
+          <span class="store-card__price" data-price="90">$90</span>
+          <div class="store-card__qty">
+            <button data-dec>−</button>
+            <input type="number" value="1" min="1" />
+            <button data-inc>+</button>
+          </div>
+          <button class="btn-add-cart" data-add-cart>Add to cart</button>
+        </div>
+      </div>
+
+      <!-- FLOOR CARE -->
+      <div class="store-card" data-product="neutra-kleen" data-name="Total Green Neutra-Kleen" data-category="Floor Care">
+        <div class="store-card__category">Floor Care</div>
+        <div class="store-card__name">Total Green Neutra-Kleen</div>
+        <p class="store-card__desc">Neutral disinfectant cleaner, 1:64 concentrate, dual-quat</p>
+        <div class="store-card__controls">
+          <select class="store-card__select">
+            <option value="4 Gallons" data-price="90">4 Gallons — $90</option>
+            <option value="5 Gallons" data-price="110">5 Gallons — $110</option>
+            <option value="55 Gallons" data-price="1210">55 Gallons — $1,210</option>
+          </select>
+        </div>
+        <div class="store-card__controls" style="margin-top:10px;">
+          <span class="store-card__price" data-price="90">$90</span>
+          <div class="store-card__qty">
+            <button data-dec>−</button>
+            <input type="number" value="1" min="1" />
+            <button data-inc>+</button>
+          </div>
+          <button class="btn-add-cart" data-add-cart>Add to cart</button>
+        </div>
+      </div>
+
+      <!-- NON-SELECTIVE HERBICIDES -->
+      <div class="store-card" data-product="diquat" data-name="Diquat 4.35%" data-category="Non-Selective Herbicides">
+        <div class="store-card__category">Non-Selective Herbicides</div>
+        <div class="store-card__name">Diquat 4.35%</div>
+        <p class="store-card__desc">4.35% Diquat Dibromide, 1:20 concentrate, non-residual, aquatic and terrestrial, VOC compliant</p>
+        <div class="store-card__controls">
+          <select class="store-card__select">
+            <option value="4 Gallons" data-price="90">4 Gallons — $90</option>
+            <option value="5 Gallons" data-price="110">5 Gallons — $110</option>
+            <option value="55 Gallons" data-price="1210">55 Gallons — $1,210</option>
+          </select>
+        </div>
+        <div class="store-card__controls" style="margin-top:10px;">
+          <span class="store-card__price" data-price="90">$90</span>
+          <div class="store-card__qty">
+            <button data-dec>−</button>
+            <input type="number" value="1" min="1" />
+            <button data-inc>+</button>
+          </div>
+          <button class="btn-add-cart" data-add-cart>Add to cart</button>
+        </div>
+      </div>
+
+      <div class="store-card" data-product="eliminator" data-name="Eliminator" data-category="Non-Selective Herbicides">
+        <div class="store-card__category">Non-Selective Herbicides</div>
+        <div class="store-card__name">Eliminator</div>
+        <p class="store-card__desc">1.85% Diquat Dibromide, 1:8 concentrate, non-residual, aquatic weed and algae control, VOC compliant</p>
+        <div class="store-card__controls">
+          <select class="store-card__select">
+            <option value="4 Gallons" data-price="90">4 Gallons — $90</option>
+            <option value="5 Gallons" data-price="110">5 Gallons — $110</option>
+            <option value="55 Gallons" data-price="1210">55 Gallons — $1,210</option>
+          </select>
+        </div>
+        <div class="store-card__controls" style="margin-top:10px;">
+          <span class="store-card__price" data-price="90">$90</span>
+          <div class="store-card__qty">
+            <button data-dec>−</button>
+            <input type="number" value="1" min="1" />
+            <button data-inc>+</button>
+          </div>
+          <button class="btn-add-cart" data-add-cart>Add to cart</button>
+        </div>
+      </div>
+
+      <div class="store-card" data-product="barren-rtu" data-name="Barren" data-category="Non-Selective Herbicides">
+        <div class="store-card__category">Non-Selective Herbicides</div>
+        <div class="store-card__name">Barren</div>
+        <p class="store-card__desc">1.09% 2,4-D, 0.98% Bromacil, ready-to-use, soil sterilant</p>
+        <div class="store-card__controls">
+          <select class="store-card__select">
+            <option value="4 Gallons" data-price="90">4 Gallons — $90</option>
+            <option value="5 Gallons" data-price="110">5 Gallons — $110</option>
+            <option value="55 Gallons" data-price="1210">55 Gallons — $1,210</option>
+          </select>
+        </div>
+        <div class="store-card__controls" style="margin-top:10px;">
+          <span class="store-card__price" data-price="90">$90</span>
+          <div class="store-card__qty">
+            <button data-dec>−</button>
+            <input type="number" value="1" min="1" />
+            <button data-inc>+</button>
+          </div>
+          <button class="btn-add-cart" data-add-cart>Add to cart</button>
+        </div>
+      </div>
+
+      <div class="store-card" data-product="turf-king" data-name="Turf King" data-category="Non-Selective Herbicides">
+        <div class="store-card__category">Non-Selective Herbicides</div>
+        <div class="store-card__name">Turf King</div>
+        <p class="store-card__desc">3.73% Prometon, 1:10 concentrate, soil sterilant</p>
+        <div class="store-card__controls">
+          <select class="store-card__select">
+            <option value="4 Gallons" data-price="90">4 Gallons — $90</option>
+            <option value="5 Gallons" data-price="110">5 Gallons — $110</option>
+            <option value="55 Gallons" data-price="1210">55 Gallons — $1,210</option>
+          </select>
+        </div>
+        <div class="store-card__controls" style="margin-top:10px;">
+          <span class="store-card__price" data-price="90">$90</span>
+          <div class="store-card__qty">
+            <button data-dec>−</button>
+            <input type="number" value="1" min="1" />
+            <button data-inc>+</button>
+          </div>
+          <button class="btn-add-cart" data-add-cart>Add to cart</button>
+        </div>
+      </div>
+
+      <!-- SELECTIVE HERBICIDES -->
+      <div class="store-card" data-product="triple-threat" data-name="Triple Threat" data-category="Selective Herbicides">
+        <div class="store-card__category">Selective Herbicides</div>
+        <div class="store-card__name">Triple Threat</div>
+        <p class="store-card__desc">4.55% 2,4-D, 2.29% MCPP, 2.26% 2,4-DP, 1:96 concentrate, VOC compliant</p>
+        <div class="store-card__controls">
+          <select class="store-card__select">
+            <option value="4 Gallons" data-price="90">4 Gallons — $90</option>
+            <option value="5 Gallons" data-price="110">5 Gallons — $110</option>
+            <option value="55 Gallons" data-price="1210">55 Gallons — $1,210</option>
+          </select>
+        </div>
+        <div class="store-card__controls" style="margin-top:10px;">
+          <span class="store-card__price" data-price="90">$90</span>
+          <div class="store-card__qty">
+            <button data-dec>−</button>
+            <input type="number" value="1" min="1" />
+            <button data-inc>+</button>
+          </div>
+          <button class="btn-add-cart" data-add-cart>Add to cart</button>
+        </div>
+      </div>
+
+      <!-- HAND CARE — SOAP -->
+      <div class="store-card" data-product="hygien-soap" data-name="Hygien Hand Soap" data-category="Hand Care - Soap">
+        <div class="store-card__category">Hand Care — Soap</div>
+        <div class="store-card__name">Hygien Hand Soap</div>
+        <p class="store-card__desc">Antiseptic formula</p>
+        <div class="store-card__controls">
+          <select class="store-card__select">
+            <option value="4 Gallons" data-price="90">4 Gallons — $90</option>
+            <option value="5 Gallons" data-price="110">5 Gallons — $110</option>
+            <option value="55 Gallons" data-price="1210">55 Gallons — $1,210</option>
+          </select>
+        </div>
+        <div class="store-card__controls" style="margin-top:10px;">
+          <span class="store-card__price" data-price="90">$90</span>
+          <div class="store-card__qty">
+            <button data-dec>−</button>
+            <input type="number" value="1" min="1" />
+            <button data-inc>+</button>
+          </div>
+          <button class="btn-add-cart" data-add-cart>Add to cart</button>
+        </div>
+      </div>
+
+      <!-- HAND CARE — FOAM -->
+      <div class="store-card" data-product="af-foam" data-name="Alcohol-Free Hand Sanitizing Foam" data-category="Hand Care - Foam">
+        <div class="store-card__category">Hand Care — Foam</div>
+        <div class="store-card__name">Alcohol-Free Hand Sanitizing Foam</div>
+        <p class="store-card__desc">Kills 99.99% of bacteria in seconds, non-tacky formula</p>
+        <div class="store-card__controls">
+          <select class="store-card__select">
+            <option value="4 Gallons" data-price="90">4 Gallons — $90</option>
+            <option value="5 Gallons" data-price="110">5 Gallons — $110</option>
+            <option value="55 Gallons" data-price="1210">55 Gallons — $1,210</option>
+          </select>
+        </div>
+        <div class="store-card__controls" style="margin-top:10px;">
+          <span class="store-card__price" data-price="90">$90</span>
+          <div class="store-card__qty">
+            <button data-dec>−</button>
+            <input type="number" value="1" min="1" />
+            <button data-inc>+</button>
+          </div>
+          <button class="btn-add-cart" data-add-cart>Add to cart</button>
+        </div>
+      </div>
+
+      <!-- POOL CARE -->
+      <div class="store-card" data-product="spa-algaecide" data-name="Spa Swimming Pool Algaecide" data-category="Pool Care">
+        <div class="store-card__category">Pool Care</div>
+        <div class="store-card__name">Spa Swimming Pool Algaecide / Pool Side Surface Germicide</div>
+        <p class="store-card__desc">Eliminates green, black and blue-green algae</p>
+        <div class="store-card__controls">
+          <select class="store-card__select">
+            <option value="4 Gallons" data-price="90">4 Gallons — $90</option>
+            <option value="5 Gallons" data-price="110">5 Gallons — $110</option>
+            <option value="55 Gallons" data-price="1210">55 Gallons — $1,210</option>
+          </select>
+        </div>
+        <div class="store-card__controls" style="margin-top:10px;">
+          <span class="store-card__price" data-price="90">$90</span>
+          <div class="store-card__qty">
+            <button data-dec>−</button>
+            <input type="number" value="1" min="1" />
+            <button data-inc>+</button>
+          </div>
+          <button class="btn-add-cart" data-add-cart>Add to cart</button>
+        </div>
+      </div>
+
+      <div class="store-card" data-product="super-shock" data-name="Super Shock Algaecide" data-category="Pool Care">
+        <div class="store-card__category">Pool Care</div>
+        <div class="store-card__name">Super Shock Algaecide</div>
+        <p class="store-card__desc">Beginning, end or problem season treatment</p>
+        <div class="store-card__controls">
+          <select class="store-card__select">
+            <option value="4 Gallons" data-price="90">4 Gallons — $90</option>
+            <option value="5 Gallons" data-price="110">5 Gallons — $110</option>
+            <option value="55 Gallons" data-price="1210">55 Gallons — $1,210</option>
+          </select>
+        </div>
+        <div class="store-card__controls" style="margin-top:10px;">
+          <span class="store-card__price" data-price="90">$90</span>
+          <div class="store-card__qty">
+            <button data-dec>−</button>
+            <input type="number" value="1" min="1" />
+            <button data-inc>+</button>
+          </div>
+          <button class="btn-add-cart" data-add-cart>Add to cart</button>
+        </div>
+      </div>
+
+      <!-- WATER TREATMENT -->
+      <div class="store-card" data-product="tower-cide" data-name="Tower-Cide" data-category="Water Treatment">
+        <div class="store-card__category">Water Treatment</div>
+        <div class="store-card__name">Tower-Cide</div>
+        <p class="store-card__desc">Controls algae and bacterial growth</p>
+        <div class="store-card__controls">
+          <select class="store-card__select">
+            <option value="4 Gallons" data-price="90">4 Gallons — $90</option>
+            <option value="5 Gallons" data-price="110">5 Gallons — $110</option>
+            <option value="55 Gallons" data-price="1210">55 Gallons — $1,210</option>
+          </select>
+        </div>
+        <div class="store-card__controls" style="margin-top:10px;">
+          <span class="store-card__price" data-price="90">$90</span>
+          <div class="store-card__qty">
+            <button data-dec>−</button>
+            <input type="number" value="1" min="1" />
+            <button data-inc>+</button>
+          </div>
+          <button class="btn-add-cart" data-add-cart>Add to cart</button>
+        </div>
+      </div>
+
+    </div><!-- /storeGrid -->
+
+    <div style="margin-top:32px;text-align:right;">
+      <a href="cart.html" class="btn btn-primary">View cart →</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand-name">Eco Pro Chem</div>
+        <p class="footer__brand-desc">Eco-certified industrial cleaning chemicals for municipalities and facility teams. Nationwide US delivery.</p>
+      </div>
+      <div>
+        <div class="footer__col-title">Explore</div>
+        <div class="footer__links">
+          <a href="products.html">Products</a>
+          <a href="store.html">Online Store</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Contact</div>
+        <div class="footer__links">
+          <a href="tel:+18888891232">+1 (888) 889-1232</a>
+          <a href="mailto:info@ecoprochem.com">info@ecoprochem.com</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Departments</div>
+        <div class="footer__links">
+          <a href="mailto:sales@ecoprochem.com">sales@ecoprochem.com</a>
+          <a href="mailto:customerservice@ecoprochem.com">customerservice@ecoprochem.com</a>
+          <a href="mailto:feedback@ecoprochem.com">feedback@ecoprochem.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Eco Pro Chem. Made for cleaner facilities and a cleaner planet.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="cart.js"></script>
+<script>
+  document.getElementById('hamburger').addEventListener('click', function() {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+
+  // Price update when size changes
+  document.querySelectorAll('.store-card__select').forEach(function(sel) {
+    sel.addEventListener('change', function() {
+      var card = sel.closest('[data-product]');
+      var priceEl = card.querySelector('.store-card__price');
+      var opt = sel.options[sel.selectedIndex];
+      if (opt && opt.dataset.price && priceEl) {
+        priceEl.textContent = '$' + parseFloat(opt.dataset.price).toLocaleString();
+        priceEl.dataset.price = opt.dataset.price;
+      }
+    });
+  });
+
+  // Category filter
+  document.querySelectorAll('.filter-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      var filter = btn.dataset.filter;
+      document.querySelectorAll('.store-card').forEach(function(card) {
+        if (filter === 'all' || card.dataset.category === filter) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>
